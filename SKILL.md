@@ -125,7 +125,7 @@ Invite note under 200 chars (no pitch). First message after connect (about them,
 the owner pastes messages. Sort: lead / recruiter / peer / ask / spam, say which tell exposed automated sequences, draft replies for lead+peer only.
 
 ### AUDIT - מה עבד
-Once a month (first Sunday), and whenever the owner asks, Claude collects the numbers itself: open the owner's own activity page in the LinkedIn tab, scroll to load the posts of the last 60 days, and read for each post the date, first line, impressions ("רשמים"), reactions, comments and reposts. Only the owner's own posts - never other people's.
+Once a month (first Sunday), and whenever the owner asks, the agent collects the numbers itself: open the owner's own activity page in the LinkedIn tab, scroll to load the posts of the last 60 days, and read for each post the date, first line, impressions ("רשמים"), reactions, comments and reposts. Only the owner's own posts - never other people's.
 Compute engagement rate ((reactions+comments+reposts)/impressions), comment ratio, reach multiple (impressions/followers). Rank by those, not impressions alone. Compare by hook #, type (personal / teach / news), length, poster or not, day and hour, and whether two posts went up the same day. State confidence honestly (6 posts = no pattern). Give the owner 3-5 conclusions and what changes because of them, and write them at the top of ideas-he.md.
 
 ## T - Topics (when the owner didn't give one)

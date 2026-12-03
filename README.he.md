@@ -1,14 +1,13 @@
-<p align="center"><a href="https://galasulin.github.io/linkedin-agent-he/"><img src="docs/showcase/hero.png" alt="linkedin-agent-he: סוכן לינקדאין בעברית ל-Claude, עם humanizer עברי ושער אישור" width="100%"></a></p>
+<p align="center"><a href="https://galasulin.github.io/linkedin-agent-he/"><img src="docs/showcase/hero.png" alt="linkedin-agent-he: סוכן לינקדאין בעברית, עם humanizer עברי ושער אישור" width="100%"></a></p>
 
 <div align="center">
 
 # linkedin-agent-he
 
-**סוכן לינקדאין בעברית שרץ על Claude: מוצא נושאים, כותב פוסט, מעצב פוסטר, שולח לאישור, ומפרסם רק אחרי אישור מפורש של בעל החשבון.**
+**סוכן לינקדאין בעברית שרץ כסקיל של סוכן AI: מוצא נושאים, כותב פוסט, מעצב פוסטר, שולח לאישור, ומפרסם רק אחרי אישור מפורש של בעל החשבון.**
 
 🇬🇧 [English](README.md) · 🇮🇱 עברית
 
-![Claude](https://img.shields.io/badge/Claude-Agent_Skill-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 ![Hebrew](https://img.shields.io/badge/Hebrew-RTL_native-2F8F5B?style=for-the-badge)
 ![Playwright](https://img.shields.io/badge/Playwright-browser_publishing-2EAD33?style=for-the-badge)
 
@@ -28,9 +27,9 @@
 
 | | |
 |---|---|
-| **סוג** | סקיל ל-Claude ‏(`SKILL.md`), בודק טקסט עברי עצמאי (`he_check.py`) ודף דמו אינטראקטיבי |
+| **סוג** | סקיל לסוכן AI ‏(`SKILL.md`), בודק טקסט עברי עצמאי (`he_check.py`) ודף דמו אינטראקטיבי |
 | **סטטוס** | בשימוש שוטף בלינקדאין של בעל החשבון |
-| **סטאק** | Claude Agent Skills · ‏Playwright MCP · ‏Python 3 (ספרייה סטנדרטית בלבד) · מחבר Google Drive |
+| **סטאק** | סקילים לסוכני AI · ‏Playwright MCP · ‏Python 3 (ספרייה סטנדרטית בלבד) · מחבר Google Drive |
 | **התפקיד שלי** | זרימת העבודה, כללי האישור והבטיחות, ספריית הפתיחות בעברית, כללי ה-humanizer, שלבי הפרסום בדפדפן, הבודק והדמו |
 | **דמו חי** | [galasulin.github.io/linkedin-agent-he](https://galasulin.github.io/linkedin-agent-he/) |
 | **שפות** | עברית (פוסטים וכל תשובות הסוכן) · אנגלית (הוראות הסקיל ותיעוד) · הדמו בשתיהן |
@@ -54,7 +53,7 @@
 
 ## מה זה
 
-סוכן לינקדאין בעברית שרץ על Claude. הוא מוצא נושא, כותב פוסט, מעצב לו פוסטר, שולח לאישור את הטקסט, את הפוסטר ואת שעת הפרסום, ומפרסם רק אחרי אישור מפורש של בעל החשבון.
+סוכן לינקדאין בעברית שרץ כסקיל של סוכן AI. הוא מוצא נושא, כותב פוסט, מעצב לו פוסטר, שולח לאישור את הטקסט, את הפוסטר ואת שעת הפרסום, ומפרסם רק אחרי אישור מפורש של בעל החשבון.
 
 כלי כתיבה כלליים מוציאים עברית מתורגמת ומלוטשת מדי, שמזהים אותה מהשורה הראשונה. הסוכן הזה כותב בעברית ישראלית טבעית על AI, אבטחת מידע ושרתים, בודק כל מספר מול המקור הראשי, ומעביר כל טיוטה בבודק עברית מקומי שמזהה ניסוחים של AI ונותן ציון, עוד לפני שמישהו רואה אותה.
 
@@ -130,7 +129,7 @@ python tests/test_he_check.py                                # 3 smoke tests
 
 ![Architecture](docs/showcase/architecture.png)
 
-הסקיל הוא קובץ `SKILL.md` אחד ש-Claude טוען כשאני מבקש עבודה על לינקדאין. הוא קורא קבצים פרטיים מתיקייה ב-Google Drive (`config-he.md`, ‏`voice-he.md`, ‏`log-he.md`, ‏`ideas-he.md`, ‏`rules-he.md`), בוחר מצב וכותב טיוטה. שלב ה-humanizer כותב את `he_check.py` (מוטמע מילה במילה ב-`SKILL.md`; ‏`scripts/he_check.py` הוא אותו בודק ועוד שורה אחת שקובעת פלט UTF-8 לקונסולות של Windows) ל-scratchpad של השיחה, מריץ אותו עם `--fix`, משכתב כל שורה שסומנה ומריץ שוב עד שהטקסט עובר. כרטיס האישור הוא השער היחיד לשכבת הפרסום: ‏Playwright MCP מפעיל את הדפדפן במחשב שלי, מקליד את הטקסט המאושר בדיוק, לוחץ "פרסם" פעם אחת, מוודא את הפוסט, מוסיף את המקור בתגובה הראשונה ומוסיף שורה ליומן.
+הסקיל הוא קובץ `SKILL.md` אחד שסוכן ה-AI טוען כשאני מבקש עבודה על לינקדאין. הוא קורא קבצים פרטיים מתיקייה ב-Google Drive (`config-he.md`, ‏`voice-he.md`, ‏`log-he.md`, ‏`ideas-he.md`, ‏`rules-he.md`), בוחר מצב וכותב טיוטה. שלב ה-humanizer כותב את `he_check.py` (מוטמע מילה במילה ב-`SKILL.md`; ‏`scripts/he_check.py` הוא אותו בודק ועוד שורה אחת שקובעת פלט UTF-8 לקונסולות של Windows) ל-scratchpad של השיחה, מריץ אותו עם `--fix`, משכתב כל שורה שסומנה ומריץ שוב עד שהטקסט עובר. כרטיס האישור הוא השער היחיד לשכבת הפרסום: ‏Playwright MCP מפעיל את הדפדפן במחשב שלי, מקליד את הטקסט המאושר בדיוק, לוחץ "פרסם" פעם אחת, מוודא את הפוסט, מוסיף את המקור בתגובה הראשונה ומוסיף שורה ליומן.
 
 ### זרימה
 
@@ -194,7 +193,7 @@ flowchart LR
 
 ## התקנה
 
-מעתיקים את `SKILL.md` לתיקיית הסקילים של Claude. זו הגרסה הכללית: בשימוש הראשון היא מריצה שלב **SETUP** ששואל פעם אחת על השם, שורת התפקיד, הפרופיל, הנושאים וימי הפרסום, ויוצר ב-Google Drive תיקייה "LinkedIn" עם ההגדרות (`config-he.md`), פרופיל הסגנון (`voice-he.md`), יומן הפרסומים (`log-he.md`), בנק הרעיונות (`ideas-he.md`) והכללים הקבועים (`rules-he.md`). מחברים דפדפן Playwright MCP שאתם מתחברים אליו בעצמכם.
+מעתיקים את `SKILL.md` לתיקיית הסקילים של סוכן ה-AI. זו הגרסה הכללית: בשימוש הראשון היא מריצה שלב **SETUP** ששואל פעם אחת על השם, שורת התפקיד, הפרופיל, הנושאים וימי הפרסום, ויוצר ב-Google Drive תיקייה "LinkedIn" עם ההגדרות (`config-he.md`), פרופיל הסגנון (`voice-he.md`), יומן הפרסומים (`log-he.md`), בנק הרעיונות (`ideas-he.md`) והכללים הקבועים (`rules-he.md`). מחברים דפדפן Playwright MCP שאתם מתחברים אליו בעצמכם.
 
 ## סטטוס
 

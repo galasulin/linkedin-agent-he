@@ -1,14 +1,13 @@
-<p align="center"><a href="https://galasulin.github.io/linkedin-agent-he/"><img src="docs/showcase/hero.png" alt="linkedin-agent-he: a Hebrew-first LinkedIn agent skill for Claude with a Hebrew humanizer and an approval gate" width="100%"></a></p>
+<p align="center"><a href="https://galasulin.github.io/linkedin-agent-he/"><img src="docs/showcase/hero.png" alt="linkedin-agent-he: a Hebrew-first LinkedIn agent skill with a Hebrew humanizer and an approval gate" width="100%"></a></p>
 
 <div align="center">
 
 # linkedin-agent-he
 
-**A Hebrew LinkedIn agent that runs on Claude: it finds topics, writes the post, designs a poster, sends everything for approval, and publishes only after the account owner explicitly approves.**
+**A Hebrew LinkedIn agent that runs as an AI agent skill: it finds topics, writes the post, designs a poster, sends everything for approval, and publishes only after the account owner explicitly approves.**
 
 🇬🇧 English · 🇮🇱 [עברית](README.he.md)
 
-![Claude](https://img.shields.io/badge/Claude-Agent_Skill-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
 ![Hebrew](https://img.shields.io/badge/Hebrew-RTL_native-2F8F5B?style=for-the-badge)
 ![Playwright](https://img.shields.io/badge/Playwright-browser_publishing-2EAD33?style=for-the-badge)
 
@@ -26,9 +25,9 @@
 
 | | |
 |---|---|
-| **Type** | Claude Agent Skill (`SKILL.md`) + a standalone Hebrew text checker (`he_check.py`) + an interactive demo page |
+| **Type** | AI agent skill (`SKILL.md`) + a standalone Hebrew text checker (`he_check.py`) + an interactive demo page |
 | **Status** | In regular use on the account owner's LinkedIn |
-| **Stack** | Claude Agent Skills · Playwright MCP · Python 3 (standard library only) · Google Drive connector |
+| **Stack** | AI agent skills · Playwright MCP · Python 3 (standard library only) · Google Drive connector |
 | **My role** | Workflow, approval and safety rules, Hebrew hook library, humanizer rules, browser publishing steps, the checker, the demo |
 | **Live demo** | [galasulin.github.io/linkedin-agent-he](https://galasulin.github.io/linkedin-agent-he/) |
 | **Languages** | Hebrew (posts and all agent replies) · English (skill instructions, docs) · demo page in both |
@@ -52,7 +51,7 @@
 
 ## What it is
 
-A Hebrew LinkedIn agent that runs on Claude. It finds a topic, writes the post, designs a poster for it, sends the text, the poster and the posting time for approval, and publishes only after the account owner explicitly approves.
+A Hebrew LinkedIn agent that runs as an AI agent skill. It finds a topic, writes the post, designs a poster for it, sends the text, the poster and the posting time for approval, and publishes only after the account owner explicitly approves.
 
 Generic AI writing tools produce translated-sounding, over-polished Hebrew that readers spot in one line. This agent writes natural Israeli Hebrew about AI, information security and servers, checks every number against its primary source, and runs every draft through a local Hebrew checker that flags AI phrasing and scores the text before anyone sees it.
 
@@ -124,7 +123,7 @@ It is a local heuristic, not a commercial AI detector, and the skill never claim
 
 ![Architecture](docs/showcase/architecture.png)
 
-The skill is a single `SKILL.md` that Claude loads when I ask for LinkedIn work. It reads private files from a Google Drive folder (`config-he.md`, `voice-he.md`, `log-he.md`, `ideas-he.md`, `rules-he.md`), picks a mode and writes the draft. The humanizer step writes `he_check.py` (embedded verbatim in `SKILL.md`; `scripts/he_check.py` is the same checker plus one line that sets UTF-8 output for Windows consoles) to the session scratchpad, runs it with `--fix`, rewrites every flagged line, and reruns it until the text passes. The approval card is the only gate to the publishing layer: Playwright MCP drives the browser on my computer, types the exact approved text, clicks "Post" once, verifies the post, adds the source in the first comment and appends to the log.
+The skill is a single `SKILL.md` that the AI agent loads when I ask for LinkedIn work. It reads private files from a Google Drive folder (`config-he.md`, `voice-he.md`, `log-he.md`, `ideas-he.md`, `rules-he.md`), picks a mode and writes the draft. The humanizer step writes `he_check.py` (embedded verbatim in `SKILL.md`; `scripts/he_check.py` is the same checker plus one line that sets UTF-8 output for Windows consoles) to the session scratchpad, runs it with `--fix`, rewrites every flagged line, and reruns it until the text passes. The approval card is the only gate to the publishing layer: Playwright MCP drives the browser on my computer, types the exact approved text, clicks "Post" once, verifies the post, adds the source in the first comment and appends to the log.
 
 ### Flow
 
@@ -184,7 +183,7 @@ flowchart LR
 
 ## Install
 
-Copy `SKILL.md` into your Claude skills folder. This is the generic version: on first use it runs a **SETUP** step that asks you once for your name, role line, profile, topics and posting days, then creates a Google Drive folder "LinkedIn" with your settings (`config-he.md`), voice profile (`voice-he.md`), publishing log (`log-he.md`), idea bank (`ideas-he.md`) and standing rules (`rules-he.md`). Connect a Playwright MCP browser that you sign in to yourself.
+Copy `SKILL.md` into your AI agent's skills folder. This is the generic version: on first use it runs a **SETUP** step that asks you once for your name, role line, profile, topics and posting days, then creates a Google Drive folder "LinkedIn" with your settings (`config-he.md`), voice profile (`voice-he.md`), publishing log (`log-he.md`), idea bank (`ideas-he.md`) and standing rules (`rules-he.md`). Connect a Playwright MCP browser that you sign in to yourself.
 
 ## Status
 
