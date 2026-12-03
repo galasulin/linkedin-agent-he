@@ -1,4 +1,4 @@
-<p align="center"><a href="https://galasulin.github.io/linkedin-agent-he/"><img src="docs/showcase/hero.png" alt="linkedin-agent-he: a Hebrew-first LinkedIn agent skill for AI agents with a Hebrew humanizer and an approval gate" width="100%"></a></p>
+<p align="center"><a href="https://galasulin.github.io/linkedin-agent-he/"><img src="docs/showcase/hero.png" alt="linkedin-agent-he: a Hebrew-first LinkedIn agent skill with a Hebrew humanizer and an approval gate" width="100%"></a></p>
 
 <div align="center">
 
@@ -8,7 +8,6 @@
 
 🇬🇧 English · 🇮🇱 [עברית](README.he.md)
 
-![AI agents](https://img.shields.io/badge/AI-Agent_Skill-D97757?style=for-the-badge)
 ![Hebrew](https://img.shields.io/badge/Hebrew-RTL_native-2F8F5B?style=for-the-badge)
 ![Playwright](https://img.shields.io/badge/Playwright-browser_publishing-2EAD33?style=for-the-badge)
 

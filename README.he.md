@@ -1,4 +1,4 @@
-<p align="center"><a href="https://galasulin.github.io/linkedin-agent-he/"><img src="docs/showcase/hero.png" alt="linkedin-agent-he: סוכן לינקדאין בעברית לסוכן AI, עם humanizer עברי ושער אישור" width="100%"></a></p>
+<p align="center"><a href="https://galasulin.github.io/linkedin-agent-he/"><img src="docs/showcase/hero.png" alt="linkedin-agent-he: סוכן לינקדאין בעברית, עם humanizer עברי ושער אישור" width="100%"></a></p>
 
 <div align="center">
 
@@ -8,7 +8,6 @@
 
 🇬🇧 [English](README.md) · 🇮🇱 עברית
 
-![AI agents](https://img.shields.io/badge/AI-Agent_Skill-D97757?style=for-the-badge)
 ![Hebrew](https://img.shields.io/badge/Hebrew-RTL_native-2F8F5B?style=for-the-badge)
 ![Playwright](https://img.shields.io/badge/Playwright-browser_publishing-2EAD33?style=for-the-badge)
 
@@ -30,7 +29,7 @@
 |---|---|
 | **סוג** | סקיל לסוכן AI ‏(`SKILL.md`), בודק טקסט עברי עצמאי (`he_check.py`) ודף דמו אינטראקטיבי |
 | **סטטוס** | בשימוש שוטף בלינקדאין של בעל החשבון |
-| **סטאק** | AI agent skills · ‏Playwright MCP · ‏Python 3 (ספרייה סטנדרטית בלבד) · מחבר Google Drive |
+| **סטאק** | סקילים לסוכני AI · ‏Playwright MCP · ‏Python 3 (ספרייה סטנדרטית בלבד) · מחבר Google Drive |
 | **התפקיד שלי** | זרימת העבודה, כללי האישור והבטיחות, ספריית הפתיחות בעברית, כללי ה-humanizer, שלבי הפרסום בדפדפן, הבודק והדמו |
 | **דמו חי** | [galasulin.github.io/linkedin-agent-he](https://galasulin.github.io/linkedin-agent-he/) |
 | **שפות** | עברית (פוסטים וכל תשובות הסוכן) · אנגלית (הוראות הסקיל ותיעוד) · הדמו בשתיהן |
