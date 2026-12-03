@@ -64,16 +64,16 @@ Generic AI writing tools produce translated-sounding, over-polished Hebrew that 
 |---|---|
 | **TOPICS** | Candidate topics from two sources: news from the last 72 hours (AI, information security, servers) and an idea bank that is refreshed every day. Every number is checked against the primary source. |
 | **POST** | 3 hook options from 21 Hebrew hook formulas → a full draft whose shape changes from post to post (900-1,300 chars, first line survives the ~140-char mobile cut, up to 3 hashtags, no link in the body) → humanizer → score → poster → approval |
-| **POSTER** | One 1080×1350 poster for every post, in one of 10 visual styles that never repeats the previous ones, designed after looking at current work on the web |
-| **VIDEO** | A 15-30 second video for special posts |
+| **POSTER** | One 1080×1350 poster for every post, from six design families (Print, Night, Clean brand, Blueprint, Front page, Swiss); never the same family as either of the last two posters, and never the same dominant colours twice in a row |
+| **VIDEO** | A 15-30 second video (4:5 or 9:16, 30 fps) with burned-in Hebrew captions, for a big announcement or an exceptional post |
 | **COMMENT** | 2 comment options of different types for other people's posts (9 types, e.g. add a data point, respectful disagreement, one-liner), 2-4 sentences, no "great post" openers. Copy-ready, never sent automatically |
 | **REPLY** | Replies to comments under the owner's posts, triaged into lead / substance / peer / support / noise and answered in that order. Copy-ready, never sent automatically |
-| **PLAN** | A weekly plan: one regular post every day, Sunday to Thursday, each at a different posting time; themes are checked against the log so they don't repeat within 14 days |
+| **PLAN** | A weekly plan: up to 3 regular posts a week (one from this week's news, one teach or opinion post, one lighter post), each at a different, non-round time inside fixed windows |
 | **CAROUSEL** | A PDF carousel once every two weeks, 8-10 slides at 1080×1350 |
-| **EXTRA POST** | An additional post on top of the daily one when there is a major AI announcement |
+| **FAST NEWS** | An extra post when something big is announced, on top of the weekly plan, never instead of it |
 | **PROFILE** | A 12-item /100 profile score and fix-first rewrites (headline ≤ 220 chars, About, experience), applied in the browser after approval |
 | **MESSAGES** | Short messages, written copy-ready for the owner to send |
-| **MONTHLY REVIEW** | Reads the numbers of the account owner's own posts only (impressions, comments), compares them by post type, hook, posting hour and poster, and returns conclusions |
+| **MONTHLY REVIEW** | On the first Sunday of the month: the owner's own posts ranked by engagement rate, comment ratio and reach, compared by hook, type, length, posting hour and poster |
 
 ### The rules it never breaks
 
@@ -86,19 +86,19 @@ Generic AI writing tools produce translated-sounding, over-polished Hebrew that 
 
 ### A poster for every post
 
-Every post gets a 1080×1350 poster with a fixed signature strip at the bottom. The design comes from a library of 10 styles, and a style is not repeated until the others have been used:
+Every post gets a 1080×1350 poster with a fixed signature strip at the bottom (the owner's photo, name, role line and the source). The design starts from one of six families, and the owner wants every poster to look like a different designer made it:
 
-Apple-style 3D · 3D sculpture · bold minimalism · magazine chart · neo-brutalism · warning signs · Y2K chrome · collage · glowing gradient · glitch
+Print · Night · Clean brand · Blueprint · Front page · Swiss
 
-Before each poster the agent looks at current design work on the web for inspiration, then builds one graphic from the real numbers of the story. The poster is built as HTML and captured to PNG.
+Two rules keep the feed varied: never the same family as either of the last two posters, and never the same dominant colours twice in a row (the agent reads the last three lines of the log first). When all six families have been used twice, it invents a seventh. Every poster carries one real graphic built from the story's own numbers, under 35 words of text, and is built as HTML and captured to PNG.
 
 ### Video
 
-Special posts can get a 15-30 second video instead of a poster. It goes through the same approval as the text.
+A big announcement or an exceptional post can get a 15-30 second video, in addition to or instead of the poster: 4:5 or 9:16, 30 fps, burned-in Hebrew captions so it works muted, the hook in the first 2-3 seconds, the real numbers animated, and an end card with the signature. It goes through the same approval as the text.
 
 ### Cadence
 
-A post every day, up to three a day (morning, noon, evening). Major AI news gets a fast track: an extra post on top of the day's plan. A PDF carousel once every two weeks.
+Up to three regular posts a week: one from this week's news, one teach or opinion post from the owner's own world, and one lighter post. A fast news post is added when something big is announced, on top of the plan. Posting times rotate inside fixed windows, with odd minutes. One of the regular posts every two weeks is a PDF carousel.
 
 ### What it does not do
 
@@ -110,7 +110,7 @@ A single-file, dependency-free checker built for Hebrew morphology (the one-lett
 
 - **auto-fixes** invisible characters, em/en dashes, curly quotes, ellipses and bullets;
 - **flags** 61 Hebrew AI stock phrases ("בעולם של היום", "חשוב לציין", "לסיכום", "למנף"…), each with a reason and a fix, and 9 structural tells ("לא רק… אלא", "זה לא X, זה Y", staged reveal lines, rule-of-three, AI emoji, hashtag walls, engagement bait, niqqud);
-- **scores** five checks (burstiness, concreteness, stock phrases, fingerprint, voice) into a 0-100 human score: `PASS` at 70+ with no check under 55. The agent's own working target is higher: 85+ before a draft is shown, aiming for 90+.
+- **scores** five checks (burstiness, concreteness, stock phrases, fingerprint, voice) into a 0-100 human score: `PASS` at 70+ with no check under 55. The agent rewrites until the draft reaches `PASS`; 2 rounds is normal, and after 4 rounds without `PASS` the draft is thrown away and rewritten.
 
 ```text
 python scripts/he_check.py examples/sample-draft.txt --fix   # 18.0  FLAGGED
@@ -124,7 +124,7 @@ It is a local heuristic, not a commercial AI detector, and the skill never claim
 
 ![Architecture](docs/showcase/architecture.png)
 
-The skill is a single `SKILL.md` that Claude loads when I ask for LinkedIn work. It reads two private files from my Google Drive (`voice-he.md`, the voice profile, and `log-he.md`, one line per published post), picks a mode and writes the draft. The humanizer step writes `he_check.py` (embedded verbatim in `SKILL.md`; `scripts/he_check.py` is the same checker plus one line that sets UTF-8 output for Windows consoles) to the session scratchpad, runs it with `--fix`, rewrites every flagged line, and reruns it until the text passes. The approval card is the only gate to the publishing layer: Playwright MCP drives the browser on my computer, types the exact approved text, clicks "Post" once, verifies the post, adds the source in the first comment and appends to the log.
+The skill is a single `SKILL.md` that Claude loads when I ask for LinkedIn work. It reads private files from a Google Drive folder (`config-he.md`, `voice-he.md`, `log-he.md`, `ideas-he.md`, `rules-he.md`), picks a mode and writes the draft. The humanizer step writes `he_check.py` (embedded verbatim in `SKILL.md`; `scripts/he_check.py` is the same checker plus one line that sets UTF-8 output for Windows consoles) to the session scratchpad, runs it with `--fix`, rewrites every flagged line, and reruns it until the text passes. The approval card is the only gate to the publishing layer: Playwright MCP drives the browser on my computer, types the exact approved text, clicks "Post" once, verifies the post, adds the source in the first comment and appends to the log.
 
 ### Flow
 
@@ -146,18 +146,18 @@ flowchart LR
 
 | Parameter | Value |
 |---|---|
-| Skill (published version) | `SKILL.md`, 395 lines: SETUP, 5 golden rules, 11 modes (POST, COMMENT, REPLY, PLAN, PROFILE, CAROUSEL, VIDEO, REPURPOSE, DM, INBOX, AUDIT), sections T (topics), R (RTL), I (poster), H (humanizer), P (publish), P2 (profile edits), V (voice template), S (checker source) |
+| Skill (published version) | `SKILL.md`, 389 lines: SETUP, 5 golden rules, 11 modes (POST, COMMENT, REPLY, PLAN, PROFILE, CAROUSEL, VIDEO, REPURPOSE, DM, INBOX, AUDIT), sections T (topics), R (RTL), I (poster), H (humanizer), P (publish), P2 (profile edits), V (voice template), S (checker source) |
 | Hook library | 21 Hebrew hook formulas, numbered and referenced on the approval card and in the log |
 | Comment / reply taxonomy | 9 comment types · 5 reply buckets (lead, substance, peer, support, noise) |
 | Profile score | 12 weighted items summing to 100 |
 | Post shape | 900-1,300 chars · hook line survives ~140-char mobile cut · ≤ 3 hashtags · no link in body |
 | Topic sources | News from the last 72 hours (AI, information security, servers) · an idea bank refreshed daily · every number checked against the primary source |
 | RTL rule | Every line starts with a Hebrew word · direction marks added only at publishing time |
-| Poster | 1080×1350 · fixed signature strip at the bottom · library of 10 styles with no repeats · web inspiration before each one · one graphic from the story's real numbers · built as HTML, captured to PNG |
-| Video | 15-30 seconds, for special posts |
-| Cadence | A post every day, up to three a day (morning · noon · evening) · fast track for major AI news · PDF carousel every two weeks |
-| Humanizer target | 85+ before a draft is shown, aiming for 90+ (the checker's own `PASS` line stays at 70) |
-| Monthly review | The owner's own posts only: impressions and comments, compared by post type, hook, posting hour and poster |
+| Poster | 1080×1350 · fixed signature strip at the bottom · six design families, never the same as either of the last two · no two posters in a row with the same dominant colours · one graphic from the story's real numbers · under 35 words · built as HTML, captured to PNG |
+| Video | 15-30 s · 4:5 or 9:16 · 30 fps · burned-in Hebrew captions · signature end card · for a big announcement or an exceptional post |
+| Cadence | Up to 3 regular posts a week · fast news posts on top when something big is announced · non-round posting times inside fixed windows · a PDF carousel every two weeks |
+| Humanizer target | `PASS` (70+, no check under 55) before a draft is shown · 2 rounds is normal, 4 rounds without `PASS` means a full rewrite |
+| Monthly review | First Sunday of the month · the owner's own posts only · engagement rate, comment ratio, reach multiple · compared by hook, type, length, posting hour and poster |
 | Checker | `scripts/he_check.py`, 140 lines, Python 3 standard library only (`json`, `re`, `statistics`, `unicodedata`) |
 | Checker rules | 61 stock phrases with prefix-aware matching · 9 structural regexes · 11 typography replacements · Unicode `Cf` (invisible) removal |
 | Five checks | Burstiness: sentence-length coefficient of variation (≥ 4 sentences) · Concreteness: numbers + distinct Latin tech terms per 100 words · Stock phrases per 100 words · Fingerprint: invisible chars, em dashes, curly quotes, ellipses per 1,000 chars · Voice: first/second person 40 %, colloquial markers 25 %, structural tells 35 % |
@@ -168,7 +168,7 @@ flowchart LR
 | Sample results | `sample-draft.txt` 18.0 FLAGGED → 30.0 after `--fix` → `sample-final.txt` 86.1 PASS |
 | Tests | `tests/test_he_check.py`, 3 smoke tests (runs with or without pytest) |
 | Publishing | Playwright MCP on the owner's own signed-in browser · LinkedIn tab only · no password typed · elements tagged with `data-cl` via `browser_evaluate` · one click · read-back: posted once, right-aligned, hashtags active · source in the first comment |
-| Storage | `voice-he.md` and `log-he.md` in Google Drive, never in the repo |
+| Storage | `config-he.md`, `voice-he.md`, `log-he.md`, `ideas-he.md`, `rules-he.md` in Google Drive, never in the repo |
 | Demo page | `docs/index.html`, single file (~71 KB), 7 steps, Hebrew/English toggle, light/dark theme, fictional data |
 
 ## Engineering decisions
@@ -184,7 +184,7 @@ flowchart LR
 
 ## Install
 
-Copy `SKILL.md` into your Claude skills folder. This is the generic version: on first use it runs a **SETUP** step that asks you once for your name, role line, profile, topics and posting cadence, then creates a Google Drive folder "LinkedIn" with your voice profile (`voice-he.md`), publishing log (`log-he.md`) and idea bank (`ideas-he.md`). Connect a Playwright MCP browser that you sign in to yourself.
+Copy `SKILL.md` into your Claude skills folder. This is the generic version: on first use it runs a **SETUP** step that asks you once for your name, role line, profile, topics and posting days, then creates a Google Drive folder "LinkedIn" with your settings (`config-he.md`), voice profile (`voice-he.md`), publishing log (`log-he.md`), idea bank (`ideas-he.md`) and standing rules (`rules-he.md`). Connect a Playwright MCP browser that you sign in to yourself.
 
 ## Status
 
@@ -194,12 +194,14 @@ The `SKILL.md` in this repository is the generic version, with no personal detai
 
 ### What's new · 03.12.2026
 
-- A post every day, up to three a day (morning, noon, evening).
-- A fast track for AI news.
-- A Liquid Glass design system for posters, with no repeats.
+- A first-run SETUP that builds the settings file and the voice profile, so the same skill works for any account.
+- Up to 3 regular posts a week, plus fast news posts when something big is announced.
+- Six poster design families and a colour rule: no two posters in a row with the same dominant colours.
 - The source goes in the first comment.
-- Every post ends with an invitation to the audience to comment.
-- Short creator-style videos: music, transitions, Hebrew subtitles.
+- Every post closes with one specific question or one instruction to the audience.
+- Short videos (15-30 s, 4:5 or 9:16) with burned-in Hebrew captions and a signature end card.
+- Humanizer target: `PASS` (70+, no check under 55).
+- A monthly review ranked by engagement rate, not impressions alone.
 
 ### What's new · 22.11.2026
 
