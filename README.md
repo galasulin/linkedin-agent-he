@@ -98,7 +98,7 @@ Special posts can get a 15-30 second video instead of a poster. It goes through 
 
 ### Cadence
 
-One regular post every day, Sunday to Thursday, each at a different posting time. An extra post when there is a major AI announcement. A PDF carousel once every two weeks.
+A post every day, up to three a day (morning, noon, evening). Major AI news gets a fast track: an extra post on top of the day's plan. A PDF carousel once every two weeks.
 
 ### What it does not do
 
@@ -155,7 +155,7 @@ flowchart LR
 | RTL rule | Every line starts with a Hebrew word · direction marks added only at publishing time |
 | Poster | 1080×1350 · fixed signature strip at the bottom · library of 10 styles with no repeats · web inspiration before each one · one graphic from the story's real numbers · built as HTML, captured to PNG |
 | Video | 15-30 seconds, for special posts |
-| Cadence | One regular post a day, Sunday to Thursday · a different posting time each time · extra post on a major AI announcement · PDF carousel every two weeks |
+| Cadence | A post every day, up to three a day (morning · noon · evening) · fast track for major AI news · PDF carousel every two weeks |
 | Humanizer target | 85+ before a draft is shown, aiming for 90+ (the checker's own `PASS` line stays at 70) |
 | Monthly review | The owner's own posts only: impressions and comments, compared by post type, hook, posting hour and poster |
 | Checker | `scripts/he_check.py`, 140 lines, Python 3 standard library only (`json`, `re`, `statistics`, `unicodedata`) |
@@ -191,6 +191,15 @@ Copy `SKILL.md` into your Claude skills folder. This is the generic version: on 
 In regular use. Text, poster and posting time all go through approval, and so do profile edits.
 
 The `SKILL.md` in this repository is the generic version, with no personal details. Each owner's voice profile, topics and publishing log stay in their own private files.
+
+### What's new · 03.12.2026
+
+- A post every day, up to three a day (morning, noon, evening).
+- A fast track for AI news.
+- A Liquid Glass design system for posters, with no repeats.
+- The source goes in the first comment.
+- Every post ends with an invitation to the audience to comment.
+- Short creator-style videos: music, transitions, Hebrew subtitles.
 
 ### What's new · 22.11.2026
 
