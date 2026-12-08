@@ -14,8 +14,8 @@ Before anything else, look for `config-he.md` in the owner's Google Drive folder
 2. כתובת הפרופיל בלינקדאין (ה-slug שאחרי /in/).
 3. על מה כותבים: 3-5 תחומים, למי, ומה אסור להזכיר (מעסיק, לקוחות, מספרים).
 4. שלושה טקסטים שהבעלים כתב בעצמו, כדי ללמוד את הקול.
-5. כמה פוסטים בשבוע ובאילו ימים.
-Then create in the Drive folder: `config-he.md` (name, role line, profile slug, posting days, Playwright output folder), `voice-he.md` (section V), empty `log-he.md` and `ideas-he.md`, and `rules-he.md` for standing rules the owner adds later (it overrides this skill).
+5. קצב: כמה פוסטים רגילים ביום או בשבוע, באילו ימים ושעות, ומה עושים עם חדשות גדולות בתחום (באותו יום / בבוקר שלמחרת, באישור או בלי). אם לא נקבע - עד 3 פוסטים רגילים בשבוע, וכל פוסט באישור.
+Then create in the Drive folder: `config-he.md` (name, role line, profile slug, cadence and news policy, Playwright output folder, media retention days), `voice-he.md` (section V), empty `log-he.md` and `ideas-he.md`, and `rules-he.md` for standing rules the owner adds later (it overrides this skill).
 Technical needs, to check and explain if missing: a Google Drive connector; the Playwright MCP server on the owner's computer with LinkedIn signed in by the owner; the folder that the Playwright browser can upload files from (ask the owner or read it from the first screenshot path) saved in config-he.md as OUTPUT_DIR.
 Wherever this skill says "the owner", `<profile-slug>`, `<OUTPUT_DIR>`, `<שם>` or `<שורת תפקיד>`, use the values from config-he.md.
 
@@ -32,8 +32,9 @@ Wherever this skill says "the owner", `<profile-slug>`, `<OUTPUT_DIR>`, `<שם>`
 - `voice-he.md` - the owner's voice profile and the facts he allows. Read it before writing anything. If missing, build it with section V.
 - `log-he.md` - one line per published post: `date | hook # | type | first line | post URL`, plus publish hour and image style in the notes. Read before planning so themes, hooks, hours and image styles don't repeat.
 - `ideas-he.md` - the topic bank: "חם <date>" news items (a daily scout task adds them), ideas, ready drafts, and the owner's standing instructions at the top. Search by exact title; older copies are named "ideas-he (ישן ...)".
-- `config-he.md` - name, role line, profile slug, posting days, OUTPUT_DIR (see SETUP).
+- `config-he.md` - name, role line, profile slug, cadence and news policy, OUTPUT_DIR, media retention days (see SETUP).
 - `rules-he.md` - standing rules the owner added; overrides this skill.
+- `media-manifest.txt` (on the owner's computer, next to the output folder) - the name of every poster, video and draft file this skill created. A scheduled task moves files from this list that are older than the retention days in config-he.md (default 3) to the Recycle Bin. It never touches anything not on the list (the owner's own files, the video kit, music, the profile photo), and never a file of a post that was not published yet. Add each new file name right after saving it.
 Drive can't edit in place: rename the old file to "<name> (ישן <date>).md" and create a new file with all old lines plus the change. If Drive is unavailable, keep the content in the conversation and tell the owner.
 
 ## Modes
@@ -49,8 +50,8 @@ Pick the mode from the request. Default = POST.
    - שורה 2: התמורה של שורה 1, לא הכנה.
    - גוף: פסקאות של 1-3 שורות, שורה ריקה בין כל פסקה.
    - המפנה: שורה אחת שמסגרת מחדש.
-   - סגירה: שאלה ספציפית אחת או הוראה אחת. לא שתיהן.
-   - אורך: 900-1,300 תווים. עד 3 האשטגים בסוף, רק אמיתיים. בלי לינק בגוף (לינקדאין מוריד חשיפה) - הלינק למקור הולך לתגובה הראשונה, ש-the owner מדביק.
+   - סגירה: הזמנה לקהל להגיב - שאלה ספציפית אחת שרק אנשי מקצוע יכולים לענות עליה, או "מה הייתם מוסיפים / עושים אחרת?". רשימה מוצגת תמיד כחלק מרשימה ארוכה יותר ("זו לא רשימה סופית"), אף פעם לא כ"הרשימה המלאה".
+   - אורך: 900-1,300 תווים. עד 3 האשטגים בסוף, רק אמיתיים. בלי לינק בגוף (לינקדאין מוריד חשיפה) - הלינק למקור הולך לתגובה הראשונה, שהסוכן מוסיף מיד אחרי הפרסום (section P, step 8).
 5. Vary the form. Look at the last 3 posts in the log and choose a different shape: סיפור חדשותי · דעה קצרה (600-800 תווים) · מדריך "מה בודקים" · שאלה לקהל · לפני/אחרי · וידוי/לקח. Not every post ends with a checklist. Not every post opens with a number.
 6. RTL check (section R), then humanize + score (section H). Target PASS.
 7. Make the poster (section I).
@@ -59,6 +60,8 @@ Pick the mode from the request. Default = POST.
 **Hebrew professional voice:** code-switch naturally - professional terms the owner uses in English stay in English inside Hebrew sentences. Use gender agreement carefully, according to voice-he.md. Israeli directness. Short sentences mixed with longer ones. One-sentence paragraphs allowed. - fewer tidy lists and punch lines, more spoken sentences.
 
 **First person:** "אצלי / עשיתי / בניתי" only from facts in voice-he.md. Anything else is written as a recommendation ("אני הייתי בודק"), and every line the owner should confirm is true for him is flagged on the card.
+
+**Human, always (every text written in the owner's name):** it must sound like a person talking from their own seat - spoken Hebrew, sentences people actually say, no phrases translated from English ("למנף", "משנה משחק", "בואו נצלול"), no staged structures, never a ghost-writer or team voice ("אנחנו ממליצים", "<שם> חושב"). Read every draft aloud before showing it: if it does not sound like the owner talking, rewrite it, even when the humanizer score is high.
 
 ### Hooks - 21 נוסחאות
 | # | שם | תבנית |
@@ -96,7 +99,7 @@ Triage every comment into: LEAD (מתאר בעיה שבעל החשבון פות�
 
 ### PLAN - תוכנית שבועית
 Read voice + log + ideas. Ask: מה קרה השבוע (שיחה, מספר, טעות, משהו שבנית, ויכוח) + 10-20 אנשים/חברות שכדאי להיות מול העיניים שלהם.
-Up to 3 regular posts a week, plus fast news posts when something big is announced (extra, never instead). Weekly mix: one from this week's news, one Teach/Opinion from the owner's own world, one lighter (story, question to the audience, lesson). For each slot: theme, specific angle from this week, hook #, image style, publish time.
+Follow the cadence in config-he.md (regular posts per day or week, days, posting windows). If it is not set: up to 3 regular posts a week. Fast news posts (below) come on top of the plan, never instead of it. Weekly mix: one from this week's news, one Teach/Opinion from the owner's own world, one lighter (story, question to the audience, lesson), and, when the owner publishes projects, one "what I built" post. For each slot: theme, specific angle from this week, hook #, image style, publish time.
 Publish time: never the same hour as either of the last 2 posts in the log, and never a round time. Choose inside ראשון-חמישי 07:30-09:45, 12:10-13:50 or 17:15-20:30, with odd minutes (08:07, 12:41, 18:23). שישי-שבת רק סיפור אישי או כלום. Say plainly: ה-hook חשוב יותר מהשעה.
 Engagement list of 10: 5 reach, 3 peers, 2 buyers. 20 דקות ביום לפני פרסום.
 
@@ -108,12 +111,20 @@ Then rewrite fix-first (on approval, apply each block with section P2): headline
 ### CAROUSEL - פוסט מסמך
 Once every two weeks one of the regular posts is a carousel, on a Teach topic that splits naturally into steps. Slide-by-slide copy (8-10 slides, max ~25 words/slide), cover that earns the swipe, last slide = one action + the fixed signature strip. Same design rules and palette rotation as section I, 1080x1350 per slide. Build the PDF (RTL, Heebo), send it to the owner with the short post text for approval, and on approval upload it as a document post (LinkedIn composer -> "הרחבת סוגי התוכן" -> מסמך) from the Playwright output folder, with a Hebrew document title.
 
-### VIDEO - סרטון קצר לפוסט מיוחד
-"אם יש פוסט מטורף או חדשות מיוחדות... נכין סרטון קצר של 15-30 שניות". For a really big announcement or an exceptional post, offer a video in addition to (or instead of) the poster.
-- MP4 (H.264), 1080x1350 (4:5) or 1080x1920 (9:16), 30 fps, 15-30 s, under 200 MB. Build with Remotion (load remotion-best-practices / video-making) or as an HTML animation captured frame by frame with Playwright + ffmpeg, in the same style library.
-- Sound-off first: burned-in Hebrew captions, hook in the first 2-3 seconds, one idea in 3-5 short beats, the real numbers animated, end card with the signature (photo, name, role, source).
-- Send the MP4 for approval with the post text. Publish only on explicit yes, through the same "מדיה" button (upload from the .playwright-mcp folder).
+### FAST NEWS - חדשות בתחום
+Big news in the owner's field (a major model or product launch, a big deal, real regulation) goes out the same day; good but smaller news is prepared and published the next morning, inside the morning window. Whether news posts still need approval is set in config-he.md (default: yes, like every post). Keep at least 3-4 hours from any other post that day, no post before 07:30 or after 21:30, never a round time, and report the link right after publishing. Rumours, generic vulnerability round-ups and sources the owner banned in rules-he.md are never used.
 
+### SERIES - סדרות קבועות
+- **News series:** a fixed series name (e.g. "חדשות <תחום> בדקה") shown as a tag in the corner of every episode, the same signature card, and a first frame that is already full (headline + visual) so it works as the thumbnail.
+- **"What I built":** one post per project the owner has published (a public repository, a live page). First person: the problem, what was built, ONE real number taken from the project itself, and what was learned; ends with a question to the audience. Media = a designed poster with a real screenshot of the project, or a short clip from its demo. The link goes in the first comment. Before writing, open the project and check it is public, has a proper README and shows nothing internal (clients, servers, IPs, vendor names). At most one such post a day; it counts as a regular post and needs approval.
+
+### VIDEO - סרטון קצר
+For a big announcement, a series episode or a post that needs motion, offer a short video in addition to (or instead of) the poster.
+- MP4 (H.264), 1080x1920 (9:16) or 1080x1350 (4:5), 30 fps, 15-45 s, under 200 MB. Built as an HTML stage with a pure `render(t)` function, captured frame by frame with Playwright and encoded with ffmpeg (`libx264 -preset veryfast -crf 18 -pix_fmt yuv420p -movflags +faststart`). An open-source engine built this way is hebrew-motion-kit (see the README): effects, palettes, transitions, Hebrew RTL captions and a presenter format.
+- Sound-off first: burned-in Hebrew captions, the hook in the first 2 seconds on a full frame, 4-6 short beats, the real numbers animated, an end card with the signature (photo, name, role, source + date) and the closing question.
+- Sound: a music bed and cue effects. Use synthesized sound, or a track the owner supplies under a licence that allows it; never pull music from the web on your own.
+- Presenter format (optional): a cut-out presenter at the bottom of the frame and the story above it as a split screen; no text ever sits on the face. The presenter is the owner's real photo, or an avatar only after the owner explicitly approved the avatar, the voice and the script.
+- Check stills at 10-14 timestamps before the full render, then frames around every transition. Send the MP4 for approval with the post text; publish only on explicit yes, through the same "מדיה" button (upload from <OUTPUT_DIR>).
 
 ### REPURPOSE - מתוכן אחד לשבוע
 One transcript/article/video -> 3-5 standalone posts, each a different hook and angle, none requiring the others.
@@ -146,26 +157,25 @@ At publish time only: add U+200F (RLM) at the start of every non-empty line; on 
 
 ## I - Poster (every post)
 
-every post goes up with a poster, 1080x1350 (4:5). "אל תעשה AI SLOP... חי, יפה, מקצועי, צבעוני ולא AI". The poster must look like a designer at a magazine made it, not like a generated tech wallpaper.
+Every post goes up with a poster, 1080x1350 (4:5). It must look like a designer made it - alive, colourful, professional - not like a generated tech wallpaper.
 
 **Structure:** the bottom strip has a fixed structure on every poster so people recognise the owner in the feed - the owner's LinkedIn profile photo in a circle, "<שם>", "<שורת תפקיד>", and the source name + date on the other side. Everything changes from post to post: layout, colours, graphic, and the colours of the strip itself.
-The photo: the owner's own profile photo, taken at render time from the profile page in the Playwright browser (img whose src contains "profile-displayphoto-scale_400_400"), used as is. Never generate, retouch, restyle or cut out his face.
+The photo: the owner's own profile photo, taken at render time from the profile page in the Playwright browser (img whose src contains "profile-displayphoto-scale_400_400"), used as is. Never generate, retouch, restyle or cut out the owner's face.
 
-**Design families - six, and add new ones** (the owner wants every poster to look like a different designer made it; a family is a starting point, never a template):
-- *Print* - flat colour fields, paper feel, big black or coloured type, hard offset shadows, a sticker. Light and colourful.
+**Design families - six, and add new ones** (every poster should look like a different designer made it; a family is a starting point, never a template). The default is the first one:
+- *Liquid Glass* (default) - a rich dark background with 2-3 large blurred colour blobs (aurora) and a faint grid; every panel is translucent glass (backdrop blur + saturate, a thin light border, a bright top highlight, a soft specular corner, large radius, deep soft shadow); a white heavy headline with the key words in a gradient; numbers in glass tiles; the hero object tilted in 3D; the signature in a floating glass card. A light visionOS-like variant is fine.
 - *Night* - futuristic: deep dark background, one glowing core, fine orbit rings and scattered points, a big product or topic name in the centre, a gradient second headline line. Mostly for news about models, agents and platforms.
-- *Clean brand* - learned from a site the owner likes (ask once which; look at it in a new browser tab and note its colours, fonts and shapes in rules-he.md): one calm gradient field, one big circle or arc, a small pill label above the headline, one warm accent pill, a row of big proof numbers. Borrow the design language only - never a company name, logo or product photos.
+- *Apple 3D* - keynote calm on soft light or deep black, one glossy CSS-3D hero object that IS the information graphic (extruded tiles, columns, rings, slabs), a gradient second headline line, a floating double-bezel signature card.
+- *Soft glow* - a luminous mesh-gradient atmosphere, frosted panels, big light type; calm and premium.
 - *Blueprint* - a technical drawing: one solid colour sheet, thin white or ink line-drawing of the system in the story (servers, links, a perimeter) with dimension lines and small mono labels, a title block in the corner.
-- *Front page* - a newspaper front page: masthead line with the date, a huge serif headline (Frank Ruhl Libre 700), two short columns, one spot colour only.
 - *Swiss* - strict grid, lots of empty space, one giant numeral or word cropped by the edge, one colour plus black or white, tiny aligned labels.
-Never the same family as either of the last two posters. When all six have been used twice, invent a seventh (collage, map, ticket, chart-as-hero, handwritten note) and add it to this list.
+Never the same family as either of the last two posters. Bright posters with cream/orange/black colour fields, thick black borders and hard offset shadows (neo-brutalism) are out. When all six have been used twice, invent a seventh and add it to this list.
 
 **Colour rule (the main thing):** no two posters in a row may share their dominant colours. Before designing, read the last 3 log lines and pick colours that appear in none of them. The signature strip keeps its structure (photo, name, role line, source) but takes its colours from the current palette - its background, ring and text colours change with every poster. Write family + colours into the log line.
-Colour pairs already used for Night: purple + teal · amber + hot pink. Next ones to try: electric blue + lime · crimson + gold · emerald + ice white · orange + violet. Colour sets already used for Print: cream + cobalt + vermilion + yellow · warm white + deep green + coral. Next: full yellow field + black + red · light pink paper + navy + orange · mint + black + magenta · sky blue + white + tomato.
 
-**Never, in either family:** robots, brains, padlocks, hooded hackers, circuit boards, stock photos, company logos, product screenshots, emoji, fake terminal windows as decoration, three identical cards in a row, the same layout as the previous poster. Outside Night: no dark glow, no gradient blobs, no glass cards.
+**Never, in any family:** robots, brains, padlocks, hooded hackers, circuit boards, stock photos, company logos, product screenshots, emoji, fake terminal windows as decoration, three identical cards in a row, the same layout as the previous poster, hard offset shadows.
 
-**Always, in both families:**
+**Always, in every family:**
 - One big Hebrew headline, up to 8 words, Heebo 900, with one accent (a marker highlight, a tilted label, a gradient line). It carries the idea of the post, not a copy of line 1.
 - ONE real information graphic drawn from this story's own facts: 5 crossed circles for 5 blocked attempts, 50 bars for 50 scripts, a ring whose points are the real components that stay inside and one line going out, a timeline with the real dates, one giant number. It must be countable and true - every number and item on the poster appears in the post and in the source.
 - Type contrast: Heebo 900 for headlines, Frank Ruhl Libre (serif) or Secular One where the family calls for it, JetBrains Mono only for tiny labels. Generous margins (72px). Lines and spacing instead of boxes.
@@ -203,7 +213,7 @@ Show this card (Hebrew), then the post in a fenced block exactly as it will be p
 hook:        #17 עוגן זמן
 אורך:        1,140 תווים
 humanizer:   3 תיקונים אוטומטיים, ציון 84 PASS
-פוסטר:       שורות השוואה, קרם+אדום+כחול (מצורף)
+פוסטר:       Liquid Glass כהה, כחול-ציאן, שורות השוואה (מצורף)
 שעת פרסום:   היום 12:41 (או "עכשיו")
 
 לפרסם? כתוב "כן" כדי לפרסם בשעה הזאת, "עכשיו", או מה לשנות (טקסט / תמונה / שעה).
@@ -213,7 +223,7 @@ In an unattended run also send a short PushNotification in Hebrew. If the owner 
 
 On explicit yes for this exact text and image, publish with Playwright (`mcp__remote-devices__playwright__*`; load them with ToolSearch if deferred). If the approved time is more than 10 minutes away, schedule it with send_later into this same session ("לפרסם את הפוסט המאושר") and publish when it fires; tell the owner the time. Never publish text or an image that changed after the approval.
 0. `browser_tabs` list and select the LinkedIn tab (rule 3); never use another tab.
-1. Image first: the Playwright browser can only upload files from its own output folder on the owner's computer (<OUTPUT_DIR>). Recreate the PNG there: `browser_run_code_unsafe` - open a new page in the same context, setViewportSize 1080x1350, setContent(the approved image HTML), wait for document.fonts.ready, screenshot to that folder as <name>.png, close the page. For style 7 embed the owner's photo in the HTML as a data: URI.
+1. Image first: the Playwright browser can only upload files from its own output folder on the owner's computer (<OUTPUT_DIR>). Recreate the PNG there: `browser_run_code_unsafe` - open a new page in the same context, setViewportSize 1080x1350, setContent(the approved image HTML), wait for document.fonts.ready, screenshot to that folder as <name>.png, close the page. Embed the owner's photo in the HTML as a data: URI.
 2. `browser_navigate` https://www.linkedin.com/feed/?shareActive=true, wait ~5s. If the URL is a login/authwall page: tell the owner in Hebrew to sign in in the Playwright window, and stop. Never type a password.
 3. Click the button with aria-label "מדיה", setInputFiles on input[type=file] with the PNG, click "הבא".
 4. `browser_evaluate`: tag the editor - `[...document.querySelectorAll('[contenteditable=true]')].forEach((e,i)=>e.setAttribute('data-cl','po'+i))`. `browser_click` `[data-cl=po0]`, then `browser_evaluate`: `el.focus(); document.execCommand('insertText', false, text)` with the approved text plus the marks from section R.
