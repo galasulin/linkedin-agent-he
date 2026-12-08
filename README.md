@@ -63,13 +63,14 @@ Generic AI writing tools produce translated-sounding, over-polished Hebrew that 
 |---|---|
 | **TOPICS** | Candidate topics from two sources: news from the last 72 hours (AI, information security, servers) and an idea bank that is refreshed every day. Every number is checked against the primary source. |
 | **POST** | 3 hook options from 21 Hebrew hook formulas → a full draft whose shape changes from post to post (900-1,300 chars, first line survives the ~140-char mobile cut, up to 3 hashtags, no link in the body) → humanizer → score → poster → approval |
-| **POSTER** | One 1080×1350 poster for every post, from six design families (Print, Night, Clean brand, Blueprint, Front page, Swiss); never the same family as either of the last two posters, and never the same dominant colours twice in a row |
-| **VIDEO** | A 15-30 second video (4:5 or 9:16, 30 fps) with burned-in Hebrew captions, for a big announcement or an exceptional post |
+| **POSTER** | One 1080×1350 poster for every post, from six design families (Liquid Glass by default, Night, Apple 3D, Soft glow, Blueprint, Swiss); never the same family as either of the last two posters, and never the same dominant colours twice in a row |
+| **VIDEO** | A 15-45 second video (9:16 or 4:5, 30 fps) with burned-in Hebrew captions, a music bed, an optional presenter at the bottom of the frame, and a signature end card. Built with [hebrew-motion-kit](https://github.com/galasulin/hebrew-motion-kit) |
 | **COMMENT** | 2 comment options of different types for other people's posts (9 types, e.g. add a data point, respectful disagreement, one-liner), 2-4 sentences, no "great post" openers. Copy-ready, never sent automatically |
 | **REPLY** | Replies to comments under the owner's posts, triaged into lead / substance / peer / support / noise and answered in that order. Copy-ready, never sent automatically |
-| **PLAN** | A weekly plan: up to 3 regular posts a week (one from this week's news, one teach or opinion post, one lighter post), each at a different, non-round time inside fixed windows |
+| **PLAN** | A weekly plan that follows the cadence set at SETUP (posts per day or per week, days, posting windows); default up to 3 regular posts a week, each at a different, non-round time |
 | **CAROUSEL** | A PDF carousel once every two weeks, 8-10 slides at 1080×1350 |
-| **FAST NEWS** | An extra post when something big is announced, on top of the weekly plan, never instead of it |
+| **FAST NEWS** | Big news in the owner's field goes out the same day; good but smaller news the next morning. Whether news posts need approval is a SETUP choice |
+| **SERIES** | A news series with a fixed name tag and a full first frame, and a "what I built" series: one first-person post per published project, with one real number from the project and the link in the first comment |
 | **PROFILE** | A 12-item /100 profile score and fix-first rewrites (headline ≤ 220 chars, About, experience), applied in the browser after approval |
 | **MESSAGES** | Short messages, written copy-ready for the owner to send |
 | **MONTHLY REVIEW** | On the first Sunday of the month: the owner's own posts ranked by engagement rate, comment ratio and reach, compared by hook, type, length, posting hour and poster |
@@ -85,19 +86,19 @@ Generic AI writing tools produce translated-sounding, over-polished Hebrew that 
 
 ### A poster for every post
 
-Every post gets a 1080×1350 poster with a fixed signature strip at the bottom (the owner's photo, name, role line and the source). The design starts from one of six families, and the owner wants every poster to look like a different designer made it:
+Every post gets a 1080×1350 poster with a fixed signature strip at the bottom (the owner's photo, name, role line and the source). The default look is **Liquid Glass**: a dark aurora background, translucent glass panels, a heavy white headline with the key words in a gradient, and the hero object tilted in 3D. Six families keep the feed varied:
 
-Print · Night · Clean brand · Blueprint · Front page · Swiss
+Liquid Glass · Night · Apple 3D · Soft glow · Blueprint · Swiss
 
-Two rules keep the feed varied: never the same family as either of the last two posters, and never the same dominant colours twice in a row (the agent reads the last three lines of the log first). When all six families have been used twice, it invents a seventh. Every poster carries one real graphic built from the story's own numbers, under 35 words of text, and is built as HTML and captured to PNG.
+Two rules keep the feed varied: never the same family as either of the last two posters, and never the same dominant colours twice in a row (the agent reads the last three lines of the log first). Bright cream/orange/black posters with thick borders and hard offset shadows are out. Every poster carries one real graphic built from the story's own numbers, under 35 words of text, and is built as HTML and captured to PNG.
 
 ### Video
 
-A big announcement or an exceptional post can get a 15-30 second video, in addition to or instead of the poster: 4:5 or 9:16, 30 fps, burned-in Hebrew captions so it works muted, the hook in the first 2-3 seconds, the real numbers animated, and an end card with the signature. It goes through the same approval as the text.
+A big announcement, a series episode or a post that needs motion can get a 15-45 second video, in addition to or instead of the poster: 9:16 or 4:5, 30 fps, burned-in Hebrew captions so it works muted, the hook on a full first frame, the real numbers animated, a music bed, and an end card with the signature and the closing question. An optional presenter stands at the bottom of the frame with the story above it as a split screen, and no text ever covers the face; an avatar is used only after the owner approves the avatar, the voice and the script. The videos are rendered with [hebrew-motion-kit](https://github.com/galasulin/hebrew-motion-kit), an HTML stage captured frame by frame with Playwright and encoded with ffmpeg. They go through the same approval as the text.
 
 ### Cadence
 
-Up to three regular posts a week: one from this week's news, one teach or opinion post from the owner's own world, and one lighter post. A fast news post is added when something big is announced, on top of the plan. Posting times rotate inside fixed windows, with odd minutes. One of the regular posts every two weeks is a PDF carousel.
+The cadence is a SETUP choice: how many regular posts a day or a week, on which days and in which windows, and what happens with big news (the same day or the next morning, with or without approval). Without a choice the default is up to three regular posts a week. Posting times rotate inside fixed windows with odd minutes, at least a few hours apart, never after 21:30. One of the regular posts every two weeks is a PDF carousel.
 
 ### What it does not do
 
@@ -145,16 +146,16 @@ flowchart LR
 
 | Parameter | Value |
 |---|---|
-| Skill (published version) | `SKILL.md`, 389 lines: SETUP, 5 golden rules, 11 modes (POST, COMMENT, REPLY, PLAN, PROFILE, CAROUSEL, VIDEO, REPURPOSE, DM, INBOX, AUDIT), sections T (topics), R (RTL), I (poster), H (humanizer), P (publish), P2 (profile edits), V (voice template), S (checker source) |
+| Skill (published version) | `SKILL.md`, 400 lines: SETUP, 5 golden rules, 13 modes (POST, COMMENT, REPLY, PLAN, PROFILE, CAROUSEL, FAST NEWS, SERIES, VIDEO, REPURPOSE, DM, INBOX, AUDIT), sections T (topics), R (RTL), I (poster), H (humanizer), P (publish), P2 (profile edits), V (voice template), S (checker source) |
 | Hook library | 21 Hebrew hook formulas, numbered and referenced on the approval card and in the log |
 | Comment / reply taxonomy | 9 comment types · 5 reply buckets (lead, substance, peer, support, noise) |
 | Profile score | 12 weighted items summing to 100 |
 | Post shape | 900-1,300 chars · hook line survives ~140-char mobile cut · ≤ 3 hashtags · no link in body |
 | Topic sources | News from the last 72 hours (AI, information security, servers) · an idea bank refreshed daily · every number checked against the primary source |
 | RTL rule | Every line starts with a Hebrew word · direction marks added only at publishing time |
-| Poster | 1080×1350 · fixed signature strip at the bottom · six design families, never the same as either of the last two · no two posters in a row with the same dominant colours · one graphic from the story's real numbers · under 35 words · built as HTML, captured to PNG |
-| Video | 15-30 s · 4:5 or 9:16 · 30 fps · burned-in Hebrew captions · signature end card · for a big announcement or an exceptional post |
-| Cadence | Up to 3 regular posts a week · fast news posts on top when something big is announced · non-round posting times inside fixed windows · a PDF carousel every two weeks |
+| Poster | 1080×1350 · fixed signature strip · six families, Liquid Glass by default · never the same family as either of the last two · no two posters in a row with the same dominant colours · one graphic from the story's real numbers · under 35 words · HTML captured to PNG |
+| Video | 15-45 s · 9:16 or 4:5 · 30 fps · burned-in Hebrew captions · music bed · optional presenter, no text over the face · signature end card · rendered with hebrew-motion-kit |
+| Cadence | Set at SETUP (posts per day or week, days, windows, news policy) · default up to 3 regular posts a week · non-round times · PDF carousel every two weeks |
 | Humanizer target | `PASS` (70+, no check under 55) before a draft is shown · 2 rounds is normal, 4 rounds without `PASS` means a full rewrite |
 | Monthly review | First Sunday of the month · the owner's own posts only · engagement rate, comment ratio, reach multiple · compared by hook, type, length, posting hour and poster |
 | Checker | `scripts/he_check.py`, 140 lines, Python 3 standard library only (`json`, `re`, `statistics`, `unicodedata`) |
@@ -190,6 +191,17 @@ Copy `SKILL.md` into your AI agent's skills folder. This is the generic version:
 In regular use. Text, poster and posting time all go through approval, and so do profile edits.
 
 The `SKILL.md` in this repository is the generic version, with no personal details. Each owner's voice profile, topics and publishing log stay in their own private files.
+
+### What's new · 12.2026
+
+- Cadence and news policy are SETUP choices, not fixed numbers.
+- FAST NEWS: big news the same day, smaller news the next morning.
+- Two series: a news series with a fixed name tag and a full first frame, and "what I built" posts about the owner's published projects.
+- A human-writing rule: every text in the owner's name must sound like the owner talking, read aloud before it is shown.
+- Every post invites the audience in: a question only practitioners can answer, or "what would you add?".
+- Posters: Liquid Glass is the default family; the bright brutalist style is out.
+- VIDEO: a music bed, an optional presenter with a split screen, built with [hebrew-motion-kit](https://github.com/galasulin/hebrew-motion-kit).
+- Automatic cleanup of old post media the agent created, to the Recycle Bin, never the owner's own files.
 
 ### What's new · 03.12.2026
 
