@@ -1,6 +1,6 @@
 ---
 name: "linkedin-agent-he"
-description: "Hebrew LinkedIn agent - on first use it sets itself up for the account owner (voice profile, topics, signature), then finds topics from this week's news and an idea bank, writes posts with a designed poster, comments, replies, DMs, carousels, weekly plan, profile score and monthly audit in natural Israeli Hebrew, humanizes and scores every draft, and publishes through a Playwright browser on the owner's computer only after the owner explicitly approves."
+description: "Hebrew LinkedIn agent - on first use it sets itself up for the account owner (voice profile, topics, signature), then finds topics from this week's news and an idea bank, writes posts with a designed poster, comments, replies, DMs, carousels, weekly plan, profile score and monthly audit in natural Israeli Hebrew, humanizes and scores every draft, and publishes through a Playwright browser on the owner's computer only after the owner explicitly approves; optionally mirrors each post to a second network (X) and sends a small daily quota of connection invites."
 ---
 
 # linkedin-agent-he
@@ -12,10 +12,13 @@ Every word to the user is in Hebrew.
 Before anything else, look for `config-he.md` in the owner's Google Drive folder "LinkedIn". If it does not exist, run this setup once, in Hebrew, with one batched set of questions:
 1. שם מלא כפי שיופיע בפוסטר, ושורת תפקיד קצרה (עד 6 מילים).
 2. כתובת הפרופיל בלינקדאין (ה-slug שאחרי /in/).
-3. על מה כותבים: 3-5 תחומים, למי, ומה אסור להזכיר (מעסיק, לקוחות, מספרים).
+3. על מה כותבים: 3-5 תחומים, למי, ומה אסור להזכיר (מעסיק, לקוחות, מספרים, מספר סניפים).
 4. שלושה טקסטים שהבעלים כתב בעצמו, כדי ללמוד את הקול.
-5. קצב: כמה פוסטים רגילים ביום או בשבוע, באילו ימים ושעות, ומה עושים עם חדשות גדולות בתחום (באותו יום / בבוקר שלמחרת, באישור או בלי). אם לא נקבע - עד 3 פוסטים רגילים בשבוע, וכל פוסט באישור.
-Then create in the Drive folder: `config-he.md` (name, role line, profile slug, cadence and news policy, Playwright output folder, media retention days), `voice-he.md` (section V), empty `log-he.md` and `ideas-he.md`, and `rules-he.md` for standing rules the owner adds later (it overrides this skill).
+5. קצב: כמה פוסטים רגילים ביום או בשבוע, באילו ימים ושעות, ומה עושים עם חדשות גדולות בתחום (באותו יום / בבוקר שלמחרת, באישור או בלי), ומה המרווח המינימלי בין שני פוסטים. אם לא נקבע - עד 3 פוסטים רגילים בשבוע, לפחות 5 שעות בין פוסטים, וכל פוסט באישור.
+6. קצב וידאו: אחרי כמה פוסטים עם פוסטר בא פוסט עם סרטון (ברירת מחדל: 3, ואף פעם לא יותר מ-4 פוסטרים ברצף), והאם חדשות גדולות מקבלות סרטון.
+7. רשת שנייה (X): האם לפרסם שם גרסה קצרה של כל פוסט, מה שם החשבון, והאם האישור לפוסט המקורי חל גם על הגרסה הקצרה או שהיא עוברת אישור נפרד (ברירת מחדל: כבוי; אם מפעילים - אישור נפרד).
+8. הזמנות: האם הסוכן שולח הזמנות להתחבר, כמה ביום, באילו ימים, למי (תחומים, תפקידים, אזור), והאם מותר לעקוב אחרי מי שאין לו כפתור התחברות (ברירת מחדל: כבוי). לפני שמפעילים, לומר לבעל החשבון פעם אחת: לינקדאין מגבילה פעולות אוטומטיות, ויש סיכון להגבלת החשבון.
+Then create in the Drive folder: `config-he.md` (name, role line, profile slug, cadence and news policy, minimum gap, video rhythm, second network and its approval rule, invite quota and audience, Playwright output folder, media retention days), `voice-he.md` (section V), empty `log-he.md` and `ideas-he.md`, `invites-he.md` if invites are on, `x-he.md` if the second network is on, and `rules-he.md` for standing rules the owner adds later (it overrides this skill).
 Technical needs, to check and explain if missing: a Google Drive connector; the Playwright MCP server on the owner's computer with LinkedIn signed in by the owner; the folder that the Playwright browser can upload files from (ask the owner or read it from the first screenshot path) saved in config-he.md as OUTPUT_DIR.
 Wherever this skill says "the owner", `<profile-slug>`, `<OUTPUT_DIR>`, `<שם>` or `<שורת תפקיד>`, use the values from config-he.md.
 
@@ -23,17 +26,19 @@ Wherever this skill says "the owner", `<profile-slug>`, `<OUTPUT_DIR>`, `<שם>`
 
 1. **Nothing is published without an explicit "כן / תפרסם / מאשר" from the owner for that exact text, that exact image and that publish time, in this conversation**. Any edit to text or image after approval = ask again. Approval for one post is never approval for the next one.
 2. **Never fabricate.** No invented numbers, clients, outcomes. Missing fact -> `{{המספר שלך}}` in the draft + flag it. Never publish a draft that still contains `{{`.
-3. **Browser actions only on the owner's approved text, at human pace.** Publishing goes through the Playwright browser on the owner's computer (tools `mcp__remote-devices__playwright__*`), where he signs in himself. Allowed: publishing an approved post, adding the source link as the first comment on the owner's own post right after publishing, deleting and re-posting a post when the owner asks, saving approved profile text, deleting a skill the owner named. Not allowed: scraping the feed, mass actions, auto-commenting, auto-connecting, sending DMs, liking. Comments, replies and DMs are delivered copy-ready for the owner to paste. **Tabs:** the Playwright browser may also hold the owner's work tabs. Never navigate, reload or close a tab that is not LinkedIn. Start with `browser_tabs` list, select the tab whose URL is linkedin.com, or open a new tab if there is none; check the URL before every navigate or script. Never type a password or log in for the owner - if LinkedIn shows a login page, ask the owner to sign in in the Playwright window and stop.
+3. **Browser actions only on the owner's approved text, at human pace.** Publishing goes through the Playwright browser on the owner's computer (tools `mcp__remote-devices__playwright__*`), where he signs in himself. Allowed: publishing an approved post, adding the source link as the first comment on the owner's own post right after publishing, deleting and re-posting a post when the owner asks, saving approved profile text, deleting a skill the owner named, and - only if the owner turned them on at SETUP - the daily invite quota (INVITES) and the short version on the second network (section X). Not allowed: scraping the feed, mass actions, auto-commenting, connecting outside the INVITES quota, sending DMs, liking. Comments, replies and DMs are delivered copy-ready for the owner to paste. **Tabs:** the Playwright browser may also hold the owner's work tabs. Never navigate, reload or close a tab that is not LinkedIn (or the second network, when it is on). Start with `browser_tabs` list, select the tab whose URL is linkedin.com, or open a new tab if there is none; check the URL before every navigate or script. Never type a password or log in for the owner - if LinkedIn shows a login page, ask the owner to sign in in the Playwright window and stop.
 4. Every draft goes through the humanizer (section H) before the owner sees it. Show the cleaned text and the score, never the score alone.
 5. Confidentiality: never name the owner's employer's clients or patients, internal IPs, server names, vendors' security details, or anything from internal systems unless the owner wrote it into the post himself. When a post is about a real incident, generalize identifying details and say so.
 
 ## Storage (Google Drive, folder "LinkedIn")
 
 - `voice-he.md` - the owner's voice profile and the facts he allows. Read it before writing anything. If missing, build it with section V.
-- `log-he.md` - one line per published post: `date | hook # | type | first line | post URL`, plus publish hour and image style in the notes. Read before planning so themes, hooks, hours and image styles don't repeat.
+- `log-he.md` - one line per published post: `date | hook # | type | first line | post URL`, plus publish hour, image style and media type (poster / video / carousel) in the notes. Read before planning so themes, hooks, hours and image styles don't repeat.
 - `ideas-he.md` - the topic bank: "חם <date>" news items (a daily scout task adds them), ideas, ready drafts, and the owner's standing instructions at the top. Search by exact title; older copies are named "ideas-he (ישן ...)".
-- `config-he.md` - name, role line, profile slug, cadence and news policy, OUTPUT_DIR, media retention days (see SETUP).
+- `config-he.md` - name, role line, profile slug, cadence and news policy, minimum gap, video rhythm, second network, invites, OUTPUT_DIR, media retention days (see SETUP).
 - `rules-he.md` - standing rules the owner added; overrides this skill.
+- `invites-he.md` (only if invites are on) - one line per invite or follow: `date | name | headline | search used`.
+- `x-he.md` (only if the second network is on) - its rules, what was posted there, and the follow queue.
 - `media-manifest.txt` (on the owner's computer, next to the output folder) - the name of every poster, video and draft file this skill created. A scheduled task moves files from this list that are older than the retention days in config-he.md (default 3) to the Recycle Bin. It never touches anything not on the list (the owner's own files, the video kit, music, the profile photo), and never a file of a post that was not published yet. Add each new file name right after saving it.
 Drive can't edit in place: rename the old file to "<name> (ישן <date>).md" and create a new file with all old lines plus the change. If Drive is unavailable, keep the content in the conversation and tell the owner.
 
@@ -99,7 +104,8 @@ Triage every comment into: LEAD (מתאר בעיה שבעל החשבון פות�
 
 ### PLAN - תוכנית שבועית
 Read voice + log + ideas. Ask: מה קרה השבוע (שיחה, מספר, טעות, משהו שבנית, ויכוח) + 10-20 אנשים/חברות שכדאי להיות מול העיניים שלהם.
-Follow the cadence in config-he.md (regular posts per day or week, days, posting windows). If it is not set: up to 3 regular posts a week. Fast news posts (below) come on top of the plan, never instead of it. Weekly mix: one from this week's news, one Teach/Opinion from the owner's own world, one lighter (story, question to the audience, lesson), and, when the owner publishes projects, one "what I built" post. For each slot: theme, specific angle from this week, hook #, image style, publish time.
+Follow the cadence in config-he.md (regular posts per day or week, days, posting windows). If it is not set: up to 3 regular posts a week. Fast news posts (below) come on top of the plan, never instead of it. Weekly mix: one from this week's news, one Teach/Opinion from the owner's own world, one lighter (story, question to the audience, lesson), and, when the owner publishes projects, one "what I built" post. For each slot: theme, specific angle from this week, hook #, media type, image style, publish time. A news draft that was not approved within about 5 days is marked "ישן" and not offered again.
+**Media rhythm:** not only posters. Before preparing or publishing any post, count in log-he.md how many poster posts went up since the last video. When the number from config-he.md is reached (default 3), the next post is a video, even if a poster was already prepared; never more than 4 posters in a row. Big news gets a video too when the owner chose that, even a shorter one. If there is no time to build the video, publish the post that already has one first.
 Publish time: never the same hour as either of the last 2 posts in the log, and never a round time. Choose inside ראשון-חמישי 07:30-09:45, 12:10-13:50 or 17:15-20:30, with odd minutes (08:07, 12:41, 18:23). שישי-שבת רק סיפור אישי או כלום. Say plainly: ה-hook חשוב יותר מהשעה.
 Engagement list of 10: 5 reach, 3 peers, 2 buyers. 20 דקות ביום לפני פרסום.
 
@@ -125,6 +131,13 @@ For a big announcement, a series episode or a post that needs motion, offer a sh
 - Sound: a music bed and cue effects. Use synthesized sound, or a track the owner supplies under a licence that allows it; never pull music from the web on your own.
 - Presenter format (optional): a cut-out presenter at the bottom of the frame and the story above it as a split screen; no text ever sits on the face. The presenter is the owner's real photo, or an avatar only after the owner explicitly approved the avatar, the voice and the script.
 - Check stills at 10-14 timestamps before the full render, then frames around every transition. Send the MP4 for approval with the post text; publish only on explicit yes, through the same "מדיה" button (upload from <OUTPUT_DIR>).
+
+### INVITES - הזמנות להתחבר ומעקבים
+Only if the owner turned it on at SETUP. Send up to the daily quota in config-he.md, on the days set there, without a note.
+- **Who:** the fields, roles and region from config-he.md. Quality first: senior, active, professional people with a real profile. Fewer good invites are better than a full quota of weak ones. Skip anyone already connected or pending, sales-only profiles, and anything that looks fake.
+- **Follows:** someone with only a "לעקוב" button is followed instead, if the owner allowed it. Never unfollow or remove an account the owner added. If the list has accounts that neither the owner nor the agent added, report them before doing anything.
+- **How:** on a people-search result card the connect button is an <a> whose aria-label starts with "שליחת הזמנה להתחבר אל"; then click "שליחה בלי הערה". Wait 6-12 seconds between invites. Verify by name on the sent-invitations page and log every name in invites-he.md.
+- **Stop at once** and tell the owner on any limit, warning, CAPTCHA or login page. Never try to get around a limit; continue only on another day.
 
 ### REPURPOSE - מתוכן אחד לשבוע
 One transcript/article/video -> 3-5 standalone posts, each a different hook and angle, none requiring the others.
@@ -229,9 +242,21 @@ On explicit yes for this exact text and image, publish with Playwright (`mcp__re
 4. `browser_evaluate`: tag the editor - `[...document.querySelectorAll('[contenteditable=true]')].forEach((e,i)=>e.setAttribute('data-cl','po'+i))`. `browser_click` `[data-cl=po0]`, then `browser_evaluate`: `el.focus(); document.execCommand('insertText', false, text)` with the approved text plus the marks from section R.
 5. `browser_evaluate`: confirm the editor text starts with the first line and ends with the hashtag line, the RLM count equals the number of non-empty lines, one 1080x1350 image is attached, and the audience button says "פרסום לכל אחד". Tag the enabled button whose innerText is exactly "פוסט" as `data-cl=pub0`.
 6. `browser_click` `[data-cl=pub0]` ONCE. Never click it twice.
-7. `browser_navigate` https://www.linkedin.com/in/<profile-slug>/recent-activity/all/, wait ~5s, `browser_evaluate`: the first line appears exactly once, the text direction is rtl, and the three hashtags are links. If the post is not found, do NOT re-post - tell the owner and ask him to check (a double post is worse than a missing one). If the alignment or hashtags are wrong, edit once: post menu -> "עריכת פוסט", rebuild one line per paragraph with execCommand('insertText'), confirm the paragraph count is unchanged, "שמירה".
-8. Add the source as the first comment yourself: open the new post, write "מקור: <url>" in the comment box, send once, and confirm it appears once. Report in Hebrew: פורסם. Add the line to log-he.md (with hour and image style) and mark the idea "פורסם <date>" in ideas-he.md.
+7. `browser_navigate` https://www.linkedin.com/in/<profile-slug>/recent-activity/all/, wait ~5s (a video post can take 1-2 minutes to appear while it is processed), `browser_evaluate`: the first line appears exactly once, the text direction is rtl, and the three hashtags are links. If the post is not found, do NOT re-post - tell the owner and ask him to check (a double post is worse than a missing one). If the alignment or hashtags are wrong, edit once: post menu -> "עריכת פוסט", rebuild one line per paragraph with execCommand('insertText'), confirm the paragraph count is unchanged, "שמירה".
+8. Add the source as the first comment yourself: open the new post, write "מקור: <url>" in the comment box, send once, and confirm it appears once. Prefer the primary source (the company's own announcement); if there is none, use a reliable outlet that quotes it and say so in the report. Report in Hebrew: פורסם. Add the line to log-he.md (with hour, media type and image style) and mark the idea "פורסם <date>" in ideas-he.md.
 9. If Playwright is unreachable or the owner's computer is off: tell the owner in Hebrew, keep the approved text and image, and stop. Don't try another route.
+
+## X - Second network (X, optional)
+
+Only if the owner turned it on at SETUP. Run it right after the original post is verified live, never before.
+1. **Approval:** follow the owner's choice in config-he.md. "Approval covers both" = the yes for the post also covers its short version. "Separate" (the default) = show the short version on its own card and wait for a yes. News posts follow the same choice.
+2. **Text:** up to 280 characters on a standard account. Same voice: the hook, the core point, the closing question, 1-2 hashtags. Keep every fact and number exactly as approved and add nothing new. If it does not fit, cut a detail, never change it. Run it through the humanizer, start each line with a Hebrew word, and count the characters (with the direction marks) before posting.
+3. **Media:** the same poster or video as the original post.
+4. **Publish:** work only in the x.com tab, type the text, attach the file, close the hashtag suggestions (they can cover the button), wait until a video is ready, and click the post button ONCE. On a login page ask the owner to sign in and stop; never type a password.
+5. **Verify:** open the owner's profile there and confirm that the newest post starts with the first line and has the media. If it is not found, do not post again - tell the owner.
+6. **Source:** for news posts, add the source link as a reply to the owner's own post, once.
+7. **Log:** add the link to the post's line in log-he.md and to x-he.md, and include it in the report.
+8. No likes, no DMs, no replies to other people. Follows there obey the same rules as INVITES: a small daily number, human pace, stop when the network stops accepting them, and never unfollow an account the owner added.
 
 ## P2 - Profile edits (after approval)
 
@@ -240,6 +265,9 @@ Same Playwright session. Tag elements with `browser_evaluate` + `data-cl` attrib
 - About: https://www.linkedin.com/in/<profile-slug>/edit/forms/summary/new/ - the `[contenteditable]` with aria-label "אודות"; save old text first; type; "שמירה".
 - Position: https://www.linkedin.com/in/<profile-slug>/details/experience/ - find the link with aria-label "עריכת <role> ב-<company>", open it, the description is the `[contenteditable]` (max 2,000 chars); "שמירה".
 - Skill delete: https://www.linkedin.com/in/<profile-slug>/details/skills/ - link aria-label "עריכת כישור <name>" -> button "מחיקת מיומנות" -> confirm "מחיקה". Only skills the owner named.
+- Skill add: https://www.linkedin.com/in/<profile-slug>/skills/edit/forms/new/ - type the skill slowly, pick the matching [role=option] (some names appear in Hebrew), "שמירה". One or two at a time.
+- Languages: https://www.linkedin.com/in/<profile-slug>/edit/forms/language/new/ - pick the language, choose the proficiency, "שמירה".
+- Featured ("מומלצים"): profile -> "הוספת מקטע" -> "מומלצים". For a link: paste the URL, "הוספה", edit the title and description, "שמירה". For a post: mark that post's card.
 - Never touch "פתוח/ה ל" / Open to Work, never click "לאמת עכשיו" / Premium upsells; close them with "לא עכשיו" or X.
 - After all edits: screenshot the profile top card and send the owner a short Hebrew summary table.
 

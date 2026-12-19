@@ -64,13 +64,15 @@ Generic AI writing tools produce translated-sounding, over-polished Hebrew that 
 | **TOPICS** | Candidate topics from two sources: news from the last 72 hours (AI, information security, servers) and an idea bank that is refreshed every day. Every number is checked against the primary source. |
 | **POST** | 3 hook options from 21 Hebrew hook formulas → a full draft whose shape changes from post to post (900-1,300 chars, first line survives the ~140-char mobile cut, up to 3 hashtags, no link in the body) → humanizer → score → poster → approval |
 | **POSTER** | One 1080×1350 poster for every post, from six design families (Liquid Glass by default, Night, Apple 3D, Soft glow, Blueprint, Swiss); never the same family as either of the last two posters, and never the same dominant colours twice in a row |
-| **VIDEO** | A 15-45 second video (9:16 or 4:5, 30 fps) with burned-in Hebrew captions, a music bed, an optional presenter at the bottom of the frame, and a signature end card. Built with [hebrew-motion-kit](https://github.com/galasulin/hebrew-motion-kit) |
+| **VIDEO** | A 15-45 second video (9:16 or 4:5, 30 fps) with burned-in Hebrew captions, a music bed, an optional presenter at the bottom of the frame, and a signature end card. After a set number of poster posts the next post is a video. Built with [hebrew-motion-kit](https://github.com/galasulin/hebrew-motion-kit) |
 | **COMMENT** | 2 comment options of different types for other people's posts (9 types, e.g. add a data point, respectful disagreement, one-liner), 2-4 sentences, no "great post" openers. Copy-ready, never sent automatically |
 | **REPLY** | Replies to comments under the owner's posts, triaged into lead / substance / peer / support / noise and answered in that order. Copy-ready, never sent automatically |
 | **PLAN** | A weekly plan that follows the cadence set at SETUP (posts per day or per week, days, posting windows); default up to 3 regular posts a week, each at a different, non-round time |
 | **CAROUSEL** | A PDF carousel once every two weeks, 8-10 slides at 1080×1350 |
 | **FAST NEWS** | Big news in the owner's field goes out the same day; good but smaller news the next morning. Whether news posts need approval is a SETUP choice |
 | **SERIES** | A news series with a fixed name tag and a full first frame, and a "what I built" series: one first-person post per published project, with one real number from the project and the link in the first comment |
+| **INVITES** (optional) | Connection invites without a note, up to a daily quota set at SETUP, chosen by field, role and region; people with only a Follow button can be followed instead. Every name is logged, and the agent stops at the first limit or warning |
+| **SECOND NETWORK** (optional) | A short version of every post for X: up to 280 characters, the same facts, the same poster or video, checked after posting. At SETUP the owner chooses whether one approval covers both versions |
 | **PROFILE** | A 12-item /100 profile score and fix-first rewrites (headline ≤ 220 chars, About, experience), applied in the browser after approval |
 | **MESSAGES** | Short messages, written copy-ready for the owner to send |
 | **MONTHLY REVIEW** | On the first Sunday of the month: the owner's own posts ranked by engagement rate, comment ratio and reach, compared by hook, type, length, posting hour and poster |
@@ -96,13 +98,15 @@ Two rules keep the feed varied: never the same family as either of the last two 
 
 A big announcement, a series episode or a post that needs motion can get a 15-45 second video, in addition to or instead of the poster: 9:16 or 4:5, 30 fps, burned-in Hebrew captions so it works muted, the hook on a full first frame, the real numbers animated, a music bed, and an end card with the signature and the closing question. An optional presenter stands at the bottom of the frame with the story above it as a split screen, and no text ever covers the face; an avatar is used only after the owner approves the avatar, the voice and the script. The videos are rendered with [hebrew-motion-kit](https://github.com/galasulin/hebrew-motion-kit), an HTML stage captured frame by frame with Playwright and encoded with ffmpeg. They go through the same approval as the text.
 
+Posters and videos take turns. Before every post the agent counts in the log how many poster posts went up since the last video; when the number set at SETUP is reached (default 3, never more than 4 in a row), the next post is a video. Big news can get a video too.
+
 ### Cadence
 
-The cadence is a SETUP choice: how many regular posts a day or a week, on which days and in which windows, and what happens with big news (the same day or the next morning, with or without approval). Without a choice the default is up to three regular posts a week. Posting times rotate inside fixed windows with odd minutes, at least a few hours apart, never after 21:30. One of the regular posts every two weeks is a PDF carousel.
+The cadence is a SETUP choice: how many regular posts a day or a week, on which days and in which windows, and what happens with big news (the same day or the next morning, with or without approval), the minimum gap between two posts, and how often a video comes. Without a choice the default is up to three regular posts a week. Posting times rotate inside fixed windows with odd minutes, at least 5 hours apart by default, never after 21:30. One of the regular posts every two weeks is a PDF carousel.
 
 ### What it does not do
 
-It does not scan the feed. It does not comment or connect with people automatically. It does not send private messages. It does not publish without approval.
+It does not scan the feed. It does not comment or like. It does not send private messages. It does not publish without approval. Connection invites and the second network are off until the owner turns them on at SETUP, where the agent also says that LinkedIn limits automated actions and that this carries a risk for the account.
 
 ### The Hebrew humanizer (`scripts/he_check.py`)
 
@@ -146,7 +150,7 @@ flowchart LR
 
 | Parameter | Value |
 |---|---|
-| Skill (published version) | `SKILL.md`, 400 lines: SETUP, 5 golden rules, 13 modes (POST, COMMENT, REPLY, PLAN, PROFILE, CAROUSEL, FAST NEWS, SERIES, VIDEO, REPURPOSE, DM, INBOX, AUDIT), sections T (topics), R (RTL), I (poster), H (humanizer), P (publish), P2 (profile edits), V (voice template), S (checker source) |
+| Skill (published version) | `SKILL.md`, 428 lines: SETUP, 5 golden rules, 14 modes (POST, COMMENT, REPLY, PLAN, PROFILE, CAROUSEL, FAST NEWS, SERIES, VIDEO, INVITES, REPURPOSE, DM, INBOX, AUDIT), sections T (topics), R (RTL), I (poster), H (humanizer), P (publish), X (second network), P2 (profile edits), V (voice template), S (checker source) |
 | Hook library | 21 Hebrew hook formulas, numbered and referenced on the approval card and in the log |
 | Comment / reply taxonomy | 9 comment types · 5 reply buckets (lead, substance, peer, support, noise) |
 | Profile score | 12 weighted items summing to 100 |
@@ -154,8 +158,10 @@ flowchart LR
 | Topic sources | News from the last 72 hours (AI, information security, servers) · an idea bank refreshed daily · every number checked against the primary source |
 | RTL rule | Every line starts with a Hebrew word · direction marks added only at publishing time |
 | Poster | 1080×1350 · fixed signature strip · six families, Liquid Glass by default · never the same family as either of the last two · no two posters in a row with the same dominant colours · one graphic from the story's real numbers · under 35 words · HTML captured to PNG |
-| Video | 15-45 s · 9:16 or 4:5 · 30 fps · burned-in Hebrew captions · music bed · optional presenter, no text over the face · signature end card · rendered with hebrew-motion-kit |
-| Cadence | Set at SETUP (posts per day or week, days, windows, news policy) · default up to 3 regular posts a week · non-round times · PDF carousel every two weeks |
+| Video | 15-45 s · 9:16 or 4:5 · 30 fps · burned-in Hebrew captions · music bed · optional presenter, no text over the face · signature end card · one video after every 3 poster posts by default · rendered with hebrew-motion-kit |
+| Cadence | Set at SETUP (posts per day or week, days, windows, minimum gap, news policy, video rhythm) · default up to 3 regular posts a week, 5 hours apart · non-round times · PDF carousel every two weeks |
+| Invites | Off by default · daily quota, days and audience from SETUP · 6-12 seconds between invites · every name logged · stops at the first limit or warning · never removes an account the owner added |
+| Second network | Off by default · up to 280 characters · same facts and media · separate approval unless the owner chose one approval for both · source as a reply · verified after posting |
 | Humanizer target | `PASS` (70+, no check under 55) before a draft is shown · 2 rounds is normal, 4 rounds without `PASS` means a full rewrite |
 | Monthly review | First Sunday of the month · the owner's own posts only · engagement rate, comment ratio, reach multiple · compared by hook, type, length, posting hour and poster |
 | Checker | `scripts/he_check.py`, 140 lines, Python 3 standard library only (`json`, `re`, `statistics`, `unicodedata`) |
@@ -191,6 +197,14 @@ Copy `SKILL.md` into your AI agent's skills folder. This is the generic version:
 In regular use. Text, poster and posting time all go through approval, and so do profile edits.
 
 The `SKILL.md` in this repository is the generic version, with no personal details. Each owner's voice profile, topics and publishing log stay in their own private files.
+
+### What's new · 19.12.2026
+
+- Second network: a short version of every post for X, chosen at SETUP, with its own approval rule.
+- INVITES mode: connection invites up to a daily quota, with selection criteria, a log, and a full stop at the first limit. Accounts the owner added are never removed.
+- Video rhythm: posters and videos take turns, and the number is a SETUP choice.
+- A minimum gap between posts, and news drafts that expire after about 5 days.
+- Profile edits also cover adding skills, languages and featured items.
 
 ### What's new · 12.2026
 
